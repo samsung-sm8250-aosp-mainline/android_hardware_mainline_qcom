@@ -93,6 +93,9 @@ void SscBackend::DiscoverSensors() {
             }
             std::unique_ptr<SscSensor> sensor = SscSensor::Create(kind, next_handle_);
             if (!sensor) {
+                if (std::chrono::steady_clock::now() >= deadline) {
+                    break;
+                }
                 continue;
             }
             next_handle_++;
